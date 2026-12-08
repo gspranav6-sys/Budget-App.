@@ -110,7 +110,11 @@ h3 { font-family: var(--font-display); font-size: 1rem; font-weight: 600; margin
 .bar i { display: block; height: 100%; width: 0; border-radius: 99px; background: var(--good); transition: width .35s ease, background-color .2s; }
 .bar i.short { background: var(--bad); }
 .note { font-size: .8rem; color: var(--muted); margin: 0; }
-
+ .topbox { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; position: sticky; top: 0; z-index: 10; background: var(--bg); padding: 8px 0; padding-top: max(8px, env(safe-area-inset-top, 0px)); }
+.tb { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--c); border-radius: 12px; padding: 7px 10px; min-width: 0; line-height: 1.3; }
+.tb b { display: block; font-family: var(--font-display); font-size: 1.15rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.tb small { display: block; font-size: .68rem; color: var(--muted); }
+  
 .cats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .cat { background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; min-width: 0; }
 .cat .top { display: flex; align-items: center; gap: 8px; }
@@ -179,7 +183,12 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
     <h1>Monthly Budget Planner</h1>
     <span class="pill" id="mode">Loading…</span>
   </div>
-
+    <div class="topbox">
+  <div class="tb" style="--c:#6bb8ff"><span class="label">💰 Salary</span><b id="topSalary">₹0</b><small id="topSalaryInfo"></small></div>
+  <div class="tb" style="--c:var(--accent)"><span class="label">🛒 Spent</span><b id="topSpent">₹0</b><small id="topSpentInfo"></small></div>
+  <div class="tb" style="--c:var(--amber)"><span class="label">👛 Balance</span><b id="topLeft">₹0</b><small id="topLeftInfo"></small></div>
+  <div class="tb" style="--c:var(--good)"><span class="label">🏦 Saved</span><b id="topSaved">₹0</b><small id="topSavedInfo"></small></div>
+    </div>
   <section class="panel stack" aria-live="polite">
     <h2 id="headline">You’re on track this month</h2>
     <div class="stat">
@@ -680,6 +689,17 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
     $('headline').textContent = over ? 'Spending is over ' + who + ' salary'
       : met ? (canWrite ? 'You\u2019re on track this month' : 'On track this month')
             : (canWrite ? 'You\u2019re dipping into your savings' : 'Dipping into the savings');
+        var todayKey = dayKey(new Date());
+    var todaySpent = ms.reduce(function (a, s) { return a + (dayKey(new Date(s.t)) === todayKey ? s.amt : 0); }, 0);
+    $('topSalary').textContent = rs(salary);
+    $('topSalaryInfo').textContent = 'This month\u2019s income';
+    $('topSpent').textContent = rs(spent);
+    $('topSpentInfo').textContent = 'Today ' + rs(todaySpent) + ' · ' + ms.length + (ms.length === 1 ? ' spend' : ' spends');
+    $('topLeft').textContent = rs(left);
+    $('topLeft').className = left < 0 ? 'bad' : '';
+    $('topLeftInfo').textContent = free < 0 ? 'Savings short by ' + rs(-free) : 'Free to spend ' + rs(free);
+    $('topSaved').textContent = rs(saved);
+    $('topSavedInfo').textContent = 'Goal ' + rs(goal);
     $('free').textContent = rs(free);
     $('free').className = 'big' + (free < 0 ? ' bad' : '');
     $('spent').textContent = rs(spent);
