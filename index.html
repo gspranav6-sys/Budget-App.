@@ -1316,5 +1316,25 @@ body .btn{background:linear-gradient(100deg,#b89447,#ecd592 45%,#b89447 75%,#ecd
 body .seg button,body .money,body .txt,body .ghost{border-radius:8px;background:none}
 </style>
 <script>document.querySelectorAll('.topbox .label').forEach(function(l){l.textContent=l.textContent.replace(/^\S+\s/,'').toUpperCase();});</script>
+  <style>
+.topbox.stick { position:sticky !important; top:0; z-index:20; background:var(--bg) !important; padding:8px 0 !important; }
+.topbox.stick .tb { margin-bottom:0 !important; }
+.topbox .tb:nth-child(4) { border-left:1px solid var(--line) !important; }
+</style>
+<script>
+(function () {
+  if (document.querySelector('.stick')) return;
+  var card = (document.getElementById('topLeft') || document.getElementById('topBalance')).parentNode;
+  var box = card.parentNode;
+  var holder = document.createElement('div');
+  holder.className = 'topbox stick';
+  holder.innerHTML = '<i hidden></i><i hidden></i>';
+  var gap = document.createElement('i');
+  gap.hidden = true;
+  box.replaceChild(gap, card);
+  holder.appendChild(card);
+  box.parentNode.insertBefore(holder, box);
+})();
+</script>
 </body>
 </html>
