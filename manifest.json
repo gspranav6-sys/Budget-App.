@@ -1,7 +1,7 @@
 {
   "id": "./",
   "name": "Monthly Budget Planner",
-  "short_name": "Budget",
+  "short_name": "Budget planner",
   "description": "Track daily spending against a monthly budget and savings goal.",
   "start_url": "./index.html?source=pwa",
   "scope": "./",
