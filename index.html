@@ -1435,5 +1435,17 @@ body { padding-bottom:calc(88px + env(safe-area-inset-bottom, 0px)); }
   show('Home');
 })();
 </script>
+  <style>
+html body .topbox .cats { grid-column: 1 / -1; order: -1; margin: 0 0 14px; }
+</style>
+<script>
+(function () {
+  try {
+    var cats = document.getElementById('cats');
+    var box = document.querySelector('.topbox:not(.stick)');
+    if (cats && box) box.appendChild(cats);
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>
